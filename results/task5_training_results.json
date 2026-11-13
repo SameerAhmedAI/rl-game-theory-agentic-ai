@@ -1,0 +1,43 @@
+{
+  "environment": "LunarLander-v3",
+  "algorithm": "PPO",
+  "parallel_environments": 16,
+  "seed": 42,
+  "total_training_timesteps": 1000000,
+  "training_time_seconds": 1111.8,
+  "evaluation_mean_reward_20ep": 233.4,
+  "evaluation_std_reward_20ep": 22.73,
+  "solved_threshold": 200,
+  "test_episodes": [
+    {
+      "episode": 1,
+      "total_reward": 241.83,
+      "steps": 432,
+      "outcome": "successful landing"
+    },
+    {
+      "episode": 2,
+      "total_reward": 239.65,
+      "steps": 432,
+      "outcome": "successful landing"
+    },
+    {
+      "episode": 3,
+      "total_reward": 240.58,
+      "steps": 429,
+      "outcome": "successful landing"
+    },
+    {
+      "episode": 4,
+      "total_reward": 258.48,
+      "steps": 465,
+      "outcome": "successful landing"
+    },
+    {
+      "episode": 5,
+      "total_reward": 258.44,
+      "steps": 440,
+      "outcome": "successful landing"
+    }
+  ]
+}
