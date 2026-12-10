@@ -25,13 +25,14 @@ graph TD
 
 - **Environment:** LunarLander-v3. 8-number continuous state (position, velocity, angle, angular velocity, two leg contacts), 4 discrete actions (nothing, left engine, main engine, right engine). The reward is defined by the environment and is not modified.
 - **Algorithm:** Proximal Policy Optimization (Stable-Baselines3, MLP policy).
+- **Training:** 16 parallel environments, 1,000,000 timesteps, seed 42.
 - **Evaluation:** 20 episodes with a deterministic policy, no learning updates.
 - **Testing:** 5 episodes logged step by step with reward, step count, and outcome.
-- **Hyperparameters:** Listed with their meaning in Section 4 of the report. The full source is in Appendix A.
+- **Hyperparameters:** Listed with their meaning in Section 4 of the report. The full source is in Appendix A and in `src/task5_ppo_lunarlander.py`.
 
 ### 📊 Results
 
-PPO trained for 1,000,000 timesteps on 16 parallel environments (seed 42), about 18.5 minutes.
+PPO trained for 1,000,000 timesteps on 16 parallel environments (seed 42), in about 18.5 minutes (1,111.8 s) on a standard CPU.
 
 | Metric | Value |
 | :--- | :--- |
@@ -41,14 +42,17 @@ PPO trained for 1,000,000 timesteps on 16 parallel environments (seed 42), about
 
 Notes on how to read this:
 
-- The formal "solved" criterion is a 200 average over 100 episodes. This run evaluated 20 episodes with one seed, so the result is stated for that evaluation only.
+- The formal "solved" criterion is a 200 average over 100 episodes. This run evaluated 20 episodes with one training seed, so the result is stated for that evaluation only.
+- Training is seeded, but the evaluation and test environments are not. Re-running the script gives slightly different evaluation and test numbers, so expect values near the ones above, not identical ones.
 - Training reward is lower than evaluation reward because training samples actions randomly to explore, and evaluation always takes the best action.
 - An earlier run (one environment, 150,000 timesteps, different hyperparameters) scored a mean of -101.20 and mostly crashed. The report discusses why.
-- The raw numbers are in `results/task5_training_results.json`.
+- The raw numbers from the final run are in `results/task5_training_results.json`.
 
 ### 🧩 Case Study Analysis
 
 The report analyzes a multi-agent system for insurance claims and pre-authorization processing (seven AI agents plus a human approver) using RL and Game Theory concepts: actors, environment, states, actions, tools, rewards, costs, payoffs, a tabular analysis, and four diagrams (architecture, agent workflow, flow, state).
+
+![Architecture Diagram](docs/diagrams/1_architecture_diagram.png)
 
 **Key findings:**
 
@@ -57,7 +61,7 @@ The report analyzes a multi-agent system for insurance claims and pre-authorizat
 
 **Limitations to keep in mind:**
 
-- The payoff values in the report are illustrative assumptions, not measured data.
+- The payoff values in the report are illustrative assumptions, not measured data. The 14% threshold depends entirely on them.
 - RL is not trained on the case study. The PPO agent trains on LunarLander. Applying RL to the claims system is listed as future work.
 
 ### 📘 Report Contents
@@ -76,7 +80,7 @@ Introduction and objectives; RL fundamentals; RL algorithm comparison (Q-Learnin
 - **Environment:** Gymnasium (`LunarLander-v3`, via `gymnasium[box2d]`)
 
 ### Documentation
-- **Report:** Technical report in PDF and DOCX, plus supporting PDFs for the algorithm comparison, environment selection, Game Theory / Agentic AI, and case study analysis
+- **Report:** Technical report in PDF, plus supporting PDFs for the algorithm comparison, environment selection, Game Theory / Agentic AI, and case study analysis
 - **Diagrams:** Architecture, agent workflow, flow, and state diagrams (PNG)
 
 ---
@@ -84,14 +88,14 @@ Introduction and objectives; RL fundamentals; RL algorithm comparison (Q-Learnin
 ## 📂 Project Directory Structure
 
 ```
-.
+rl-game-theory-agentic-ai/
 ├── src/
 │   └── task5_ppo_lunarlander.py        # training, evaluation, and testing script
 ├── results/
+│   ├── ppo_lunarlander_model.zip       # trained PPO model
 │   └── task5_training_results.json     # results of the final run
 ├── docs/
-│   ├── Task5_Technical_Report.pdf      # full report (also provided as .docx)
-│   ├── Task5_Technical_Report.docx
+│   ├── Task5_Technical_Report.pdf      # full report
 │   ├── Task5A_RL_Algorithm_Comparison.pdf
 │   ├── Task5B_Gymnasium_Environment_Selection.pdf
 │   ├── Task5_CDE_GameTheory_AgenticAI.pdf
@@ -116,8 +120,8 @@ Introduction and objectives; RL fundamentals; RL algorithm comparison (Q-Learnin
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/SameerAhmedAI/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/SameerAhmedAI/rl-game-theory-agentic-ai.git
+cd rl-game-theory-agentic-ai
 ```
 
 ### Step 2: Create a Virtual Environment
@@ -147,12 +151,11 @@ pip install -r requirements.txt
 python src/task5_ppo_lunarlander.py
 ```
 
-The script trains the agent, evaluates it over 20 episodes, tests 5 episodes, saves the model to `results/ppo_lunarlander_model.zip`, and writes the numbers to `results/task5_training_results.json`. Training takes roughly 18 minutes on a standard CPU.
+The script trains the agent, evaluates it over 20 episodes, tests 5 episodes, saves the model to `results/ppo_lunarlander_model.zip`, and writes the numbers to `results/task5_training_results.json`. Training takes roughly 18 minutes on a standard CPU. Running it overwrites the model and results files already in the repo.
 
 *Note: If installing `gymnasium[box2d]` fails on Windows (Box2D needs a C++ build toolchain), run the same commands in Google Colab.*
 
 ---
-
 
 ## 👤 Author
 
